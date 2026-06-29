@@ -1,11 +1,17 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+// calculates the value
 double calculate(double height, double weight)
 {
+    if(height > 100)
+    {
+        height = height / 100.00;
+    }
     return (weight)/((height)*(height));
 }
 
+// prints the value
 void stat(double bmi_value)
 {
     cout << "Your BMI is " << bmi_value << endl;
@@ -29,31 +35,32 @@ void stat(double bmi_value)
     }
 }
 
-
-
+// main function
 int main(int argc, const char * argv[])
 {
-    // for(int i = 0; i < argc; i++)
-    // {
-    //     cout << "argc[" << i << "]: " << argv[i] << endl;
-    // }
-
     if(argc != 3)
     {
+        cerr << "invalid input type";
         cerr << "Usage: bmi <height> <weight> \n";
         cerr << "Try 'bmi --help' for more information.\n";
         return 1;
     }
-    double height = stod(argv[1]);
-    double weight = stod(argv[2]);
-
-    cout << height << endl << weight << endl;
-
+    double height, weight;
+    try
+    {
+        height = stod(argv[1]);
+        weight = stod(argv[2]);
+    }
+    catch(const invalid_argument&)
+    {
+        cerr << "Error: Height and weight must be numbers.\n";
+        return 1;
+    }
+    catch(const out_of_range&)
+    {
+        cerr << "Error: Number is too large.\n";
+        return 1;
+    }
     stat(calculate(height, weight));
-
-    
-    
-
-    
     return 0;
 }
