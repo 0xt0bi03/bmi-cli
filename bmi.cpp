@@ -3,7 +3,7 @@ using namespace std;
 
 double calculate(double height, double weight)
 {
-    return (weight)/(height*height);
+    return (weight)/((height)*(height));
 }
 
 void stat(double bmi_value)
@@ -33,10 +33,10 @@ void stat(double bmi_value)
 
 int main(int argc, const char * argv[])
 {
-    for(int i = 0; i < argc; i++)
-    {
-        cout << "argc[" << i << "]: " << argv[i] << endl;
-    }
+    // for(int i = 0; i < argc; i++)
+    // {
+    //     cout << "argc[" << i << "]: " << argv[i] << endl;
+    // }
 
     if(argc != 3)
     {
@@ -44,6 +44,14 @@ int main(int argc, const char * argv[])
         cerr << "Try 'bmi --help' for more information.\n";
         return 1;
     }
+    double height = stod(argv[1]);
+    double weight = stod(argv[2]);
+
+    cout << height << endl << weight << endl;
+
+    stat(calculate(height, weight));
+
+    
     
 
     
